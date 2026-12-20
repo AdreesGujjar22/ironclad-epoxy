@@ -1,8 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource-variable/big-shoulders-display";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/domine";
+@import "@fontsource-variable/urbanist";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -38,48 +38,53 @@
   --color-steel: var(--steel);
   --color-steel-2: var(--steel-2);
   --color-forge: var(--forge);
+  --color-cream: var(--cream);
+  --color-amber: var(--amber);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
 
 /*
-  Ironclad palette
-  concrete  #E9EBEC  page background
-  slab      #F7F8F8  raised surfaces and form fields
-  steel     #131C25  ink, dark bands, footer
-  forge     #C4400C  primary accent (white text on it passes AA)
-  ember     #FF8A4C  accent on dark backgrounds
+  Ironclad palette (Alori layout, colours taken from the Ironclad logo)
+  white     #FFFFFF  page background
+  slab      #F3F3F3  form fields and soft cards
+  cream     #FFF4E8  warm section bands
+  charcoal  #141414  ink, dark bands, footer
+  amber     #FFAA1A  brand orange, used on dark surfaces and icon discs
+  rust      #B45A00  orange for text and links on light surfaces (white text on it passes AA)
 */
 :root {
   --radius: 0.25rem;
-  --background: #e9ebec;
-  --foreground: #131c25;
+  --background: #ffffff;
+  --foreground: #141414;
   --card: #ffffff;
-  --card-foreground: #131c25;
+  --card-foreground: #141414;
   --popover: #ffffff;
-  --popover-foreground: #131c25;
-  --primary: #c4400c;
+  --popover-foreground: #141414;
+  --primary: #b45a00;
   --primary-foreground: #ffffff;
-  --secondary: #dfe3e5;
-  --secondary-foreground: #131c25;
-  --muted: #dfe3e5;
-  --muted-foreground: #46535f;
-  --accent: #c4400c;
-  --accent-foreground: #ffffff;
+  --secondary: #f3f3f3;
+  --secondary-foreground: #141414;
+  --muted: #f3f3f3;
+  --muted-foreground: #4f4f4f;
+  --accent: #ffaa1a;
+  --accent-foreground: #141414;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #c3cace;
-  --input: #aeb7bd;
-  --ring: #c4400c;
-  --topbar: #131c25;
+  --border: #e6e6e6;
+  --input: #f3f3f3;
+  --ring: #b45a00;
+  --topbar: #141414;
   --topbar-foreground: #f1f3f4;
-  --surface: #f7f8f8;
-  --surface-2: #dde1e4;
-  --steel: #131c25;
-  --steel-2: #1f2c38;
-  --forge: #ff8a4c;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Big Shoulders Display Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+  --surface: #f3f3f3;
+  --surface-2: #e8e8e8;
+  --steel: #141414;
+  --steel-2: #232323;
+  --forge: #ffaa1a;
+  --cream: #fff4e8;
+  --amber: #ffaa1a;
+  --font-sans: "Urbanist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Domine Variable", Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -91,7 +96,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -126,95 +131,91 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: 0.005em;
-    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.18;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 900;
+    font-weight: 700;
   }
 }
 
-/* Small orange tick plus a sentence-case label. Used sparingly. */
+/* Small grey label above a heading. */
 @utility eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--color-primary);
-  font-size: 0.9rem;
-  font-weight: 700;
+  display: inline-block;
+  color: var(--color-muted-foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
-  &::before {
-    content: "";
-    width: 1.5rem;
-    height: 3px;
-    background: currentColor;
-  }
 }
 
 @utility eyebrow-light {
-  color: var(--color-forge);
+  color: rgb(255 255 255 / 0.7);
 }
 
-/* Riveted data plate: white card with four corner rivets. Used for facts, forms and specs. */
+/* White card with a soft lift, as on the Alori service and contact pages. */
 @utility plate {
-  position: relative;
   background-color: var(--color-card);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background-image:
-    radial-gradient(circle at 9px 9px, #aab3b9 0 2.4px, transparent 3px),
-    radial-gradient(circle at calc(100% - 9px) 9px, #aab3b9 0 2.4px, transparent 3px),
-    radial-gradient(circle at 9px calc(100% - 9px), #aab3b9 0 2.4px, transparent 3px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #aab3b9 0 2.4px, transparent 3px);
+  box-shadow: 0 10px 40px -12px rgb(20 20 20 / 0.12);
 }
 
 @utility plate-dark {
-  position: relative;
   background-color: var(--color-steel-2);
-  border: 1px solid #33424f;
   border-radius: var(--radius-md);
-  background-image:
-    radial-gradient(circle at 9px 9px, #55646f 0 2.4px, transparent 3px),
-    radial-gradient(circle at calc(100% - 9px) 9px, #55646f 0 2.4px, transparent 3px),
-    radial-gradient(circle at 9px calc(100% - 9px), #55646f 0 2.4px, transparent 3px),
-    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #55646f 0 2.4px, transparent 3px);
 }
 
-/* Flat bordered surface. Older pages use these names. */
 @utility panel {
   background-color: var(--color-card);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  box-shadow: 0 6px 28px -10px rgb(20 20 20 / 0.12);
 }
 
 @utility interactive-panel {
   background-color: var(--color-card);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  transition: border-color 150ms ease;
+  box-shadow: 0 6px 28px -10px rgb(20 20 20 / 0.12);
+  transition: box-shadow 200ms ease;
   &:hover {
-    border-color: var(--color-primary);
+    box-shadow: 0 14px 40px -10px rgb(20 20 20 / 0.22);
   }
 }
 
-/* Cut corners on primary buttons, like a plate cut from sheet steel. */
+/* Pill buttons. Kept under the old class name so every existing button picks it up. */
 @utility chamfer {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  &:focus-visible {
-    clip-path: none;
-  }
+  border-radius: 9999px;
 }
 
-/* Caution-tape strip. Used once, above the footer. */
+/* Thin amber rule. */
 @utility hazard {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--color-primary) 0 14px,
-    var(--color-steel) 14px 28px
-  );
+  background-color: var(--color-amber);
+}
+
+/* Warm cream band with a soft peach glow, used behind feature sections. */
+@utility band-cream {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(60rem 28rem at 0% 20%, rgb(255 214 170 / 0.55), transparent 60%),
+    radial-gradient(40rem 24rem at 100% 100%, rgb(255 226 196 / 0.6), transparent 60%);
+}
+
+/* Dotted grid used as a decoration behind photos. */
+@utility dot-grid {
+  background-image: radial-gradient(circle, var(--color-amber) 1.5px, transparent 2px);
+  background-size: 14px 14px;
+  opacity: 0.55;
+}
+
+/* Round amber icon disc. */
+@utility icon-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-amber);
+  color: var(--color-steel);
 }
 
 @layer utilities {

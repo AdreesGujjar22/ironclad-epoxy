@@ -3,7 +3,7 @@ import { Mail, MessageCircle, Phone, X } from "lucide-react";
 import { site } from "../lib/site";
 
 const actionClass =
-  "flex size-[52px] items-center justify-center rounded-[4px] text-white shadow-[0_4px_14px_rgba(19,28,37,0.3)] transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "flex size-[52px] items-center justify-center rounded-full text-white shadow-[0_6px_18px_rgba(20,20,20,0.3)] transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 export function FloatingContactMenu() {
   const [open, setOpen] = useState(false);
@@ -40,7 +40,7 @@ export function FloatingContactMenu() {
           href={site.phoneHref}
           aria-label={`Call us at ${site.phone}`}
           tabIndex={open ? 0 : -1}
-          className={`${actionClass} bg-primary`}
+          className={`${actionClass} bg-steel`}
           style={{ transitionDelay: open ? "60ms" : "0ms" }}
         >
           <Phone aria-hidden="true" className="size-7 fill-current" strokeWidth={1.8} />
@@ -51,7 +51,7 @@ export function FloatingContactMenu() {
         aria-label={open ? "Close contact options" : "Open contact options"}
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
-        className={`${actionClass} bg-steel`}
+        className={`${actionClass} bg-amber !text-steel`}
       >
         {open ? (
           <X aria-hidden="true" className="size-7" strokeWidth={2.2} />

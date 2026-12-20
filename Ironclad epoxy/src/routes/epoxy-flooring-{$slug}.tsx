@@ -164,7 +164,7 @@ function AreaPage() {
           quoteHeading={`Free epoxy flooring quote in ${neighbourhood ? neighbourhood.name : area.name}`}
           actions={
             <>
-              <a href={site.phoneHref} className="chamfer bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-[#a53509]">
+              <a href={site.phoneHref} className="chamfer bg-steel px-8 py-4 font-bold text-white transition-colors hover:bg-primary">
                 Call {site.phone}
               </a>
               {neighbourhood && (

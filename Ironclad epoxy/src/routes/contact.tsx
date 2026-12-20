@@ -57,21 +57,21 @@ function Contact() {
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
                 <RichText text={mainSeo["contact"].paras[0] ?? ""} />
               </p>
-              <dl className="mt-10 grid gap-px bg-border sm:grid-cols-2">
-                <div className="bg-surface p-5">
-                  <dt className="flex items-center gap-2 font-bold text-steel"><Phone className="size-4 text-primary" aria-hidden="true" />Phone</dt>
+              <dl className="mt-10 grid gap-5 sm:grid-cols-2">
+                <div className="rounded-[3px] bg-surface p-5">
+                  <dt className="flex items-center gap-2 font-bold text-steel"><span className="icon-disc size-9 shrink-0"><Phone className="size-4" aria-hidden="true" /></span>Phone</dt>
                   <dd className="mt-2">
                     <a itemProp="telephone" href={site.phoneHref} className="text-xl font-bold hover:text-primary">{site.phone}</a>
                   </dd>
                 </div>
-                <div className="bg-surface p-5">
-                  <dt className="flex items-center gap-2 font-bold text-steel"><Mail className="size-4 text-primary" aria-hidden="true" />Email</dt>
+                <div className="rounded-[3px] bg-surface p-5">
+                  <dt className="flex items-center gap-2 font-bold text-steel"><span className="icon-disc size-9 shrink-0"><Mail className="size-4" aria-hidden="true" /></span>Email</dt>
                   <dd className="mt-2 break-all">
                     <a itemProp="email" href={`mailto:${site.email}`} className="text-lg font-bold hover:text-primary">{site.email}</a>
                   </dd>
                 </div>
-                <div className="bg-surface p-5">
-                  <dt className="flex items-center gap-2 font-bold text-steel"><MapPin className="size-4 text-primary" aria-hidden="true" />Address</dt>
+                <div className="rounded-[3px] bg-surface p-5">
+                  <dt className="flex items-center gap-2 font-bold text-steel"><span className="icon-disc size-9 shrink-0"><MapPin className="size-4" aria-hidden="true" /></span>Address</dt>
                   <dd className="mt-2">
                     <address itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="font-semibold not-italic">
                       <span itemProp="streetAddress">{site.street}</span>,{" "}
@@ -82,8 +82,8 @@ function Contact() {
                     </address>
                   </dd>
                 </div>
-                <div className="bg-surface p-5">
-                  <dt className="flex items-center gap-2 font-bold text-steel"><Clock className="size-4 text-primary" aria-hidden="true" />Hours</dt>
+                <div className="rounded-[3px] bg-surface p-5">
+                  <dt className="flex items-center gap-2 font-bold text-steel"><span className="icon-disc size-9 shrink-0"><Clock className="size-4" aria-hidden="true" /></span>Hours</dt>
                   <dd className="mt-2 font-semibold">{site.businessHours.text}</dd>
                 </div>
               </dl>
@@ -96,11 +96,11 @@ function Contact() {
           </div>
         </section>
 
-        <section className="bg-steel">
+        <section className="bg-cream">
           <div className="mx-auto max-w-[1240px] px-5 py-14">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-3xl text-white sm:text-4xl">Find our shop</h2>
-              <a href={site.mapLink} target="_blank" rel="noreferrer" className="font-bold text-forge underline decoration-2 underline-offset-4 hover:text-white">
+              <h2 className="text-3xl sm:text-4xl">Find our shop</h2>
+              <a href={site.mapLink} target="_blank" rel="noreferrer" className="font-bold text-primary underline decoration-2 underline-offset-4 hover:text-steel">
                 Get directions
               </a>
             </div>

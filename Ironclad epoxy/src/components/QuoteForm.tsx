@@ -66,15 +66,15 @@ export function QuoteForm({
   }
 
   const field =
-    "w-full rounded-[3px] border-2 border-input bg-surface px-4 py-3 text-base text-steel placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-0 transition-colors";
+    "w-full rounded-[3px] border-0 bg-surface px-5 py-4 text-base text-steel placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber transition-shadow";
   const label = "block text-sm font-bold text-steel";
 
   return (
-    <div className="plate p-6 sm:p-8">
+    <div className="plate p-6 text-steel sm:p-10">
       <h2 className="text-3xl text-steel sm:text-4xl">{heading}</h2>
       {intro && <p className="mt-2 text-muted-foreground">{intro}</p>}
       {sent ? (
-        <div role="status" className="mt-5 border-l-4 border-primary bg-surface p-4">
+        <div role="status" className="mt-5 border-l-4 border-amber bg-surface p-4">
           <p className="font-bold text-steel">Thanks, your request was sent.</p>
           <p className="mt-1 text-sm text-muted-foreground">We usually reply within one business day.</p>
         </div>
@@ -123,7 +123,7 @@ export function QuoteForm({
             type="submit"
             disabled={sending}
             aria-busy={sending}
-            className="chamfer h-auto rounded-none px-8 py-4 text-base sm:col-span-2"
+            className="chamfer h-auto w-fit rounded-full bg-steel px-9 py-4 text-base text-white hover:bg-primary sm:col-span-2"
           >
             {sending ? "Sending..." : "Send my request"}
           </Button>

@@ -13,7 +13,7 @@ export function RichText({ text }: { text: string }) {
     if (index > last) out.push(text.slice(last, index));
     if (m[1] !== undefined) {
       const href = m[2] ?? "";
-      const cls = "font-semibold text-primary underline decoration-2 underline-offset-4 transition-colors hover:text-[#a53509]";
+      const cls = "font-semibold text-primary underline decoration-2 underline-offset-4 transition-colors hover:text-steel";
       out.push(
         /^https?:/.test(href) ? (
           <a key={key++} href={href} className={cls}>

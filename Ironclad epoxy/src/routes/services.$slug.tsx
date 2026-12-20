@@ -149,7 +149,7 @@ function ServiceDetail() {
           quoteHeading={`Get a ${service.title.toLowerCase()} quote in Surrey`}
           actions={
             <>
-              <Link to="/contact" className="chamfer bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-[#a53509]">
+              <Link to="/contact" className="chamfer bg-steel px-8 py-4 font-bold text-white transition-colors hover:bg-primary">
                 Book a free estimate
               </Link>
               <a href={site.phoneHref} className="rounded-[3px] border-2 border-white px-8 py-[0.875rem] font-bold text-white transition-colors hover:bg-white hover:text-steel">

@@ -18,8 +18,8 @@ export const site = {
   region: "BC",
   postalCode: "V3W 0A1",
   country: "CA",
-  latitude: 49.1339,
-  longitude: -122.8639,
+  latitude: 49.1776865, // from the Google Business Profile map pin
+  longitude: -122.482928,
   address: "1200 Foundry Road, Surrey, BC V3W 0A1, Canada",
   businessHours: {
     text: "Mon to Sat: 7:00 AM – 6:00 PM",
@@ -31,10 +31,12 @@ export const site = {
     },
   },
   // REPLACE with the Google Business Profile map embed / link once the profile exists.
-  mapEmbed: "https://www.google.com/maps?q=1200%20Foundry%20Road%2C%20Surrey%2C%20BC&output=embed",
-  mapLink: "https://maps.google.com/?q=1200+Foundry+Road,+Surrey,+BC",
+  mapEmbed: "https://maps.google.com/maps?cid=16911270914464259740&output=embed",
+  mapLink: "https://maps.app.goo.gl/j28YL7CrdJ2XrVbD9",
   /** Leave "" until the Google Business Profile has reviews. The floating reviews badge only shows when this is set. */
   googleReviewsUrl: "",
+  /** Google Business Profile (Ironclad Epoxy, Langley). */
+  gbpUrl: "https://maps.app.goo.gl/j28YL7CrdJ2XrVbD9",
   /** Leave "" to switch these off. Never reuse another site's IDs. */
   googleAnalyticsId: "",
   googleSiteVerification: "",
@@ -55,6 +57,7 @@ export const sameAs = [
   site.socials.tiktok,
   site.socials.youtube,
   site.socials.google,
+  site.gbpUrl,
 ].filter(Boolean);
 
 export { services, findService, serviceGroups, metaTitle } from "./services";

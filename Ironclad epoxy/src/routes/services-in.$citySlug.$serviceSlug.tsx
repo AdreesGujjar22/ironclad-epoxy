@@ -150,7 +150,7 @@ function ServiceCityPage() {
           quoteHeading={`Get a ${area.name} ${service.title.toLowerCase()} quote`}
           actions={
             <>
-              <a href={site.phoneHref} className="chamfer bg-primary px-8 py-4 font-bold text-white transition-colors hover:bg-[#a53509]">
+              <a href={site.phoneHref} className="chamfer bg-steel px-8 py-4 font-bold text-white transition-colors hover:bg-primary">
                 Call {site.phone}
               </a>
               <Link to="/epoxy-flooring-{$slug}" params={{ slug: area.slug }} className="rounded-[3px] border-2 border-white px-8 py-[0.875rem] font-bold text-white transition-colors hover:bg-white hover:text-steel">

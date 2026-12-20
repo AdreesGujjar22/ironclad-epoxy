@@ -27,7 +27,7 @@ function NotFoundComponent() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="chamfer inline-flex items-center justify-center bg-primary px-7 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-[#a53509]"
+            className="chamfer inline-flex items-center justify-center bg-primary px-7 py-3.5 font-bold text-primary-foreground transition-colors hover:bg-primary"
           >
             Go to the home page
           </Link>
@@ -63,7 +63,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-[3px] bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:bg-[#a53509]"
+            className="inline-flex items-center justify-center rounded-[3px] bg-primary px-6 py-3 font-bold text-primary-foreground transition-colors hover:bg-primary"
           >
             Try again
           </button>
@@ -113,7 +113,7 @@ export const Route = createRootRouteWithContext<{}>()({
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 
     ],

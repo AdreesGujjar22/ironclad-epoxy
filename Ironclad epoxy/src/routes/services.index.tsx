@@ -85,14 +85,16 @@ function ServicesPage() {
           </div>
         </PageHero>
 
-        <section className="bg-steel py-16 text-white sm:py-20">
+        <section className="bg-background py-16 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
-            <p className="eyebrow eyebrow-light">Most requested</p>
-            <h2 className="mt-3 text-4xl text-white sm:text-5xl">Six floors we install every week</h2>
-            <ol className="mt-12 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((s, i) => (
-                <li key={s.slug} className="bg-steel">
-                  <Link to="/services/$slug" params={{ slug: s.slug }} className="group flex h-full flex-col">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow">Most requested</p>
+              <h2 className="mt-3 text-4xl sm:text-5xl">Six floors we install every week</h2>
+            </div>
+            <ul className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((s) => (
+                <li key={s.slug}>
+                  <Link to="/services/$slug" params={{ slug: s.slug }} className="group plate flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[0_18px_50px_-12px_rgba(20,20,20,0.25)]">
                     <img
                       src={serviceImage(s)}
                       alt={`${s.title} in Surrey, BC`}
@@ -100,29 +102,28 @@ function ServicesPage() {
                       decoding="async"
                       width={1200}
                       height={800}
-                      className="aspect-[3/2] w-full object-cover transition-opacity group-hover:opacity-85"
+                      className="aspect-[3/2] w-full object-cover"
                     />
-                    <div className="flex flex-1 flex-col p-6">
-                      <span className="font-display text-sm font-extrabold tracking-widest text-forge">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="mt-2 text-3xl text-white group-hover:text-forge">{s.title}</h3>
-                      <p className="mt-3 flex-1 text-base leading-7 text-white/70">{s.short}</p>
-                      <span className="mt-5 font-bold text-forge">See the details →</span>
+                    <div className="flex flex-1 flex-col items-center p-7 text-center">
+                      <h3 className="text-2xl group-hover:text-primary">{s.title}</h3>
+                      <p className="mt-3 flex-1 text-base leading-7 text-muted-foreground">{s.short}</p>
+                      <span className="mt-5 font-bold text-primary group-hover:text-steel">See the details</span>
                     </div>
                   </Link>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
-        <section className="bg-background py-16 sm:py-20">
+        <section className="band-cream py-16 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
             <p className="eyebrow">Full list</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Flooring services and epoxy flooring services</h2>
             <div className="mt-12 grid gap-12 md:grid-cols-2">
               {serviceGroups.map((group) => (
                 <div key={group}>
-                  <h3 className="border-b-2 border-steel pb-3 text-2xl">{group}</h3>
+                  <h3 className="border-b border-border pb-3 text-2xl">{group}</h3>
                   <ul>
                     {services
                       .filter((s) => s.group === group)
@@ -131,7 +132,7 @@ function ServicesPage() {
                           <Link to="/services/$slug" params={{ slug: s.slug }} className="group block py-4">
                             <span className="flex items-center justify-between gap-4 font-bold text-steel transition-colors group-hover:text-primary">
                               {s.title}
-                              <span aria-hidden="true" className="text-primary transition-transform group-hover:translate-x-1">→</span>
+                              <span aria-hidden="true" className="icon-disc size-7 shrink-0 text-sm transition-transform group-hover:translate-x-1">→</span>
                             </span>
                             <span className="mt-1 block text-base leading-7 text-muted-foreground">{s.short}</span>
                           </Link>
@@ -144,7 +145,7 @@ function ServicesPage() {
           </div>
         </section>
 
-        <section className="bg-surface py-16 sm:py-20">
+        <section className="bg-background py-16 sm:py-20">
           <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 lg:grid-cols-2">
             <div className="text-pretty">
               <p className="eyebrow">Free estimate</p>

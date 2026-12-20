@@ -32,7 +32,7 @@ export function Breadcrumbs({ crumbs, tone = "light" }: { crumbs: Crumb[]; tone?
         {crumbs.map((c, i) => (
           <li key={c.label} className="flex items-center gap-1.5">
             {c.href && i < crumbs.length - 1 ? (
-              <CrumbLink to={c.href} className={`underline-offset-4 transition hover:underline ${dark ? "hover:text-forge" : "hover:text-primary"}`}>
+              <CrumbLink to={c.href} className={`underline-offset-4 transition hover:underline ${dark ? "hover:text-amber" : "hover:text-primary"}`}>
                 {c.label}
               </CrumbLink>
             ) : (
@@ -40,7 +40,7 @@ export function Breadcrumbs({ crumbs, tone = "light" }: { crumbs: Crumb[]; tone?
                 {c.label}
               </span>
             )}
-            {i < crumbs.length - 1 && <span aria-hidden="true" className="text-primary">›</span>}
+            {i < crumbs.length - 1 && <span aria-hidden="true" className="text-amber">/</span>}
           </li>
         ))}
       </ol>

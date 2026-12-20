@@ -57,7 +57,7 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 const prose =
-  "blog-content text-lg leading-8 text-foreground/85 [&_h2]:mt-12 [&_h2]:border-t-2 [&_h2]:border-steel [&_h2]:pt-5 [&_h2]:text-4xl [&_h3]:mt-8 [&_h3]:text-2xl [&_p]:mt-5 [&_ul]:mt-5 [&_ul]:space-y-2 [&_ul]:pl-0 [&_ul>li]:relative [&_ul>li]:pl-7 [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.8em] [&_ul>li]:before:h-[3px] [&_ul>li]:before:w-4 [&_ul>li]:before:bg-primary [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_strong]:text-foreground [&_blockquote]:mt-6 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:bg-surface [&_blockquote]:p-5 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-[#a53509]";
+  "blog-content text-lg leading-8 text-foreground/85 [&_h2]:mt-12 [&_h2]:border-t-2 [&_h2]:border-border [&_h2]:pt-5 [&_h2]:text-4xl [&_h3]:mt-8 [&_h3]:text-2xl [&_p]:mt-5 [&_ul]:mt-5 [&_ul]:space-y-2 [&_ul]:pl-0 [&_ul>li]:relative [&_ul>li]:pl-7 [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.8em] [&_ul>li]:before:h-[3px] [&_ul>li]:before:w-4 [&_ul>li]:before:bg-primary [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_strong]:text-foreground [&_blockquote]:mt-6 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:bg-surface [&_blockquote]:p-5 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-steel";
 
 function BlogPostPage() {
   const { post, previous, next } = Route.useLoaderData();
@@ -110,7 +110,7 @@ function BlogPostPage() {
             <div className="plate-dark p-7 text-white">
               <h2 className="text-3xl text-white">Thinking about an epoxy floor?</h2>
               <p className="mt-3 leading-7 text-white/75">We measure the slab, tell you what will hold and put the price in writing.</p>
-              <Link to="/contact" className="chamfer mt-6 block bg-primary px-6 py-4 text-center font-bold text-white transition-colors hover:bg-[#a53509]">
+              <Link to="/contact" className="chamfer mt-6 block bg-primary px-6 py-4 text-center font-bold text-white transition-colors hover:bg-primary">
                 Book a free estimate
               </Link>
               <a href={site.phoneHref} className="mt-4 block text-center text-xl font-bold text-white hover:text-forge">
