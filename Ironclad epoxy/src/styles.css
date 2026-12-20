@@ -1,0 +1,237 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/hanken-grotesk";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 1px);
+  --radius-xl: calc(var(--radius) + 3px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-topbar: var(--topbar);
+  --color-topbar-foreground: var(--topbar-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-steel: var(--steel);
+  --color-steel-2: var(--steel-2);
+  --color-forge: var(--forge);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+/*
+  Ironclad palette
+  concrete  #E9EBEC  page background
+  slab      #F7F8F8  raised surfaces and form fields
+  steel     #131C25  ink, dark bands, footer
+  forge     #C4400C  primary accent (white text on it passes AA)
+  ember     #FF8A4C  accent on dark backgrounds
+*/
+:root {
+  --radius: 0.25rem;
+  --background: #e9ebec;
+  --foreground: #131c25;
+  --card: #ffffff;
+  --card-foreground: #131c25;
+  --popover: #ffffff;
+  --popover-foreground: #131c25;
+  --primary: #c4400c;
+  --primary-foreground: #ffffff;
+  --secondary: #dfe3e5;
+  --secondary-foreground: #131c25;
+  --muted: #dfe3e5;
+  --muted-foreground: #46535f;
+  --accent: #c4400c;
+  --accent-foreground: #ffffff;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #c3cace;
+  --input: #aeb7bd;
+  --ring: #c4400c;
+  --topbar: #131c25;
+  --topbar-foreground: #f1f3f4;
+  --surface: #f7f8f8;
+  --surface-2: #dde1e4;
+  --steel: #131c25;
+  --steel-2: #1f2c38;
+  --forge: #ff8a4c;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+
+  main p,
+  main li {
+    line-height: 1.7;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: 0.005em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 900;
+  }
+}
+
+/* Small orange tick plus a sentence-case label. Used sparingly. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  &::before {
+    content: "";
+    width: 1.5rem;
+    height: 3px;
+    background: currentColor;
+  }
+}
+
+@utility eyebrow-light {
+  color: var(--color-forge);
+}
+
+/* Riveted data plate: white card with four corner rivets. Used for facts, forms and specs. */
+@utility plate {
+  position: relative;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-image:
+    radial-gradient(circle at 9px 9px, #aab3b9 0 2.4px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #aab3b9 0 2.4px, transparent 3px),
+    radial-gradient(circle at 9px calc(100% - 9px), #aab3b9 0 2.4px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #aab3b9 0 2.4px, transparent 3px);
+}
+
+@utility plate-dark {
+  position: relative;
+  background-color: var(--color-steel-2);
+  border: 1px solid #33424f;
+  border-radius: var(--radius-md);
+  background-image:
+    radial-gradient(circle at 9px 9px, #55646f 0 2.4px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #55646f 0 2.4px, transparent 3px),
+    radial-gradient(circle at 9px calc(100% - 9px), #55646f 0 2.4px, transparent 3px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #55646f 0 2.4px, transparent 3px);
+}
+
+/* Flat bordered surface. Older pages use these names. */
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@utility interactive-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease;
+  &:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/* Cut corners on primary buttons, like a plate cut from sheet steel. */
+@utility chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  &:focus-visible {
+    clip-path: none;
+  }
+}
+
+/* Caution-tape strip. Used once, above the footer. */
+@utility hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-primary) 0 14px,
+    var(--color-steel) 14px 28px
+  );
+}
+
+@layer utilities {
+  main p.text-sm,
+  main li.text-sm {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
