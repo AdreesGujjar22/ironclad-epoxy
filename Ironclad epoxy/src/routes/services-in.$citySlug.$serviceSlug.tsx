@@ -18,7 +18,7 @@ function cityFaqs(slug: string, area: { slug: string; name: string; neighbourhoo
   if (service) {
     list.push({
       q: `Where in ${area.name} do you offer ${service.title.toLowerCase()}?`,
-      a: `We provide ${service.title.toLowerCase()} across ${area.name}, BC, including ${area.neighbourhoods.join(", ")}. ${service.short} Request a free estimate for your property.`,
+      a: `We provide ${service.title.toLowerCase()} across ${area.name}, BC, including ${area.neighbourhoods.join(", ")}. Call ${site.phone} any hour or send the quote form for a free estimate.`,
     });
   }
   return list;
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/services-in/$citySlug/$serviceSlug")({
   loader: ({ params }) => {
     const service = findService(params.serviceSlug);
     const area = findServiceArea(params.citySlug);
-    if (!service || !area || area.slug === "surrey") throw notFound();
+    if (!service || !area || area.slug === "langley") throw notFound();
     // "Epoxy Flooring in {City}" already lives at /epoxy-flooring-{city}; avoid a duplicate page.
     if (service.slug === "epoxy-flooring") {
       throw redirect({ to: "/epoxy-flooring-{$slug}", params: { slug: area.slug }, statusCode: 301 });
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/services-in/$citySlug/$serviceSlug")({
     const { service, area } = loaderData;
     const title = pageTitle(`${service.title} in ${area.name}, BC`);
     const copy = servicePageCopy(service.slug, area);
-    const description = brandDescription(copy ? copy.meta : `${service.title} in ${area.name}, BC.`);
+    const description = copy ? copy.meta : brandDescription(`${service.title} in ${area.name}, BC.`);
     const url = `${SITE_URL}/services-in/${area.slug}/${service.slug}`;
 
     return {
@@ -78,7 +78,7 @@ export const Route = createFileRoute("/services-in/$citySlug/$serviceSlug")({
               address: {
                 "@type": "PostalAddress",
                 streetAddress: site.street,
-                addressLocality: "Surrey",
+                addressLocality: "Langley",
                 addressRegion: "BC",
                 postalCode: site.postalCode,
                 addressCountry: "CA",

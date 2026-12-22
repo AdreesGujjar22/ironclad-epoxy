@@ -1,6 +1,6 @@
 # Ironclad Epoxy
 
-Marketing website for Ironclad Epoxy, an epoxy flooring and concrete coating contractor serving Surrey, BC and Metro Vancouver.
+Marketing website for Ironclad Epoxy, an epoxy flooring and concrete coating contractor based in Langley, BC.
 
 The site showcases residential, commercial, industrial, and specialty flooring services, provides service-area landing pages, and helps visitors request an estimate.
 

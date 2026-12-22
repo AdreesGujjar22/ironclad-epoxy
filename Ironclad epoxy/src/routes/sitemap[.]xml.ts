@@ -53,7 +53,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const serviceCityRouteId = "/services-in/$citySlug/$serviceSlug";
         if (isSitemapRouteIncluded(router.routesById[serviceCityRouteId])) {
           for (const service of services.filter((item) => item.slug !== "epoxy-flooring")) {
-            for (const area of serviceAreas.filter((item) => item.slug !== "surrey")) {
+            for (const area of serviceAreas.filter((item) => item.slug !== "langley")) {
               const location = router.buildLocation({
                 to: "/services-in/$citySlug/$serviceSlug",
                 params: { citySlug: area.slug, serviceSlug: service.slug },

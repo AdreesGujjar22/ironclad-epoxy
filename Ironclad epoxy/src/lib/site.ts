@@ -1,33 +1,32 @@
 /**
- * ONE place for every business detail. Replace the values marked REPLACE with the
- * real Ironclad Epoxy details before launch. Every page, schema block and the footer reads from here.
+ * ONE place for every business detail. Details below match the Ironclad Epoxy Langley Google Business Profile. Every page, schema block and the footer reads from here.
  */
 export const SITE_URL = "https://www.ironcladepoxy.ca"; // REPLACE with the real domain
 
 export const site = {
   name: "Ironclad Epoxy",
-  tagline: "Epoxy and concrete floor coatings",
+  tagline: "Langley epoxy flooring contractor",
   // REPLACE: phone, email, address and hours are placeholders.
-  phone: "(604) 555-0142",
-  phoneHref: "tel:+16045550142",
-  phoneE164: "+1-604-555-0142",
-  whatsappHref: "https://wa.me/16045550142",
+  phone: "+1 778-685-1032",
+  phoneHref: "tel:+17786851032",
+  phoneE164: "+1-778-685-1032",
+  whatsappHref: "https://wa.me/17786851032",
   email: "hello@ironcladepoxy.ca",
-  street: "1200 Foundry Road",
-  city: "Surrey",
+  street: "",
+  city: "Langley",
   region: "BC",
-  postalCode: "V3W 0A1",
+  postalCode: "",
   country: "CA",
   latitude: 49.1776865, // from the Google Business Profile map pin
   longitude: -122.482928,
-  address: "1200 Foundry Road, Surrey, BC V3W 0A1, Canada",
+  address: "Langley, BC, Canada",
   businessHours: {
-    text: "Mon to Sat: 7:00 AM – 6:00 PM",
+    text: "Open 24 hours, 7 days a week",
     schema: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "07:00",
-      closes: "18:00",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
     },
   },
   // REPLACE with the Google Business Profile map embed / link once the profile exists.
@@ -79,7 +78,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Surrey",
     region: "Surrey, BC",
     blurb:
-      "Our home base. From Newton garages to Campbell Heights warehouses, we install metallic, flake, and solid epoxy floors across Surrey every week.",
+      "Townhome garages, business units and family homes from Cloverdale to Guildford.",
     neighbourhoods: [
       "Newton",
       "Guildford",
@@ -98,7 +97,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Vancouver",
     region: "Vancouver, BC",
     blurb:
-      "Durable garage, commercial, and specialty floor coatings across Vancouver, installed with careful slab preparation and clean, dust-controlled equipment.",
+      "Laneway garages, older basements and studio interiors across the city.",
     neighbourhoods: [
       "Downtown",
       "Kitsilano",
@@ -115,7 +114,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Burnaby",
     region: "Burnaby, BC",
     blurb:
-      "Residential garages, strata parkades, and light-industrial shops across Burnaby get the same diamond-ground prep and long-life coatings.",
+      "Hillside homes, tower amenity rooms and Big Bend business space.",
     neighbourhoods: [
       "Brentwood",
       "Metrotown",
@@ -132,7 +131,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Richmond",
     region: "Richmond, BC",
     blurb:
-      "Moisture-aware systems built for Richmond's slab conditions, from Steveston garages to Bridgeport warehouse floors.",
+      "Moisture-aware coatings for slabs from Steveston to Bridgeport.",
     neighbourhoods: [
       "Steveston",
       "Brighouse",
@@ -149,7 +148,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Coquitlam",
     region: "Coquitlam, BC",
     blurb:
-      "Garage and basement coatings across Coquitlam, Port Coquitlam, and Port Moody with clean, dust-controlled installs.",
+      "Upland family homes, basements and Maillardville properties.",
     neighbourhoods: [
       "Burke Mountain",
       "Westwood Plateau",
@@ -165,7 +164,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Langley",
     region: "Langley, BC",
     blurb:
-      "Shops, hobby garages, and acreage outbuildings throughout Langley City and Township, finished with tough flake and solid systems.",
+      "Our home base: garages, shops, barns and basements from Willoughby to Aldergrove.",
     neighbourhoods: [
       "Willoughby",
       "Walnut Grove",
@@ -181,7 +180,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Delta",
     region: "Delta, BC",
     blurb:
-      "North Delta, Ladner, and Tsawwassen homeowners and Tilbury businesses trust us for slip-resistant, easy-clean floors.",
+      "Ladner, Tsawwassen and North Delta homes, farms and industrial units.",
     neighbourhoods: ["North Delta", "Ladner", "Tsawwassen", "Tilbury", "Sunshine Hills", "Annieville"],
   },
   {
@@ -189,7 +188,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "White Rock",
     region: "White Rock, BC",
     blurb:
-      "Coastal homes and small businesses in White Rock get sealed concrete and metallic finishes that stand up to salt air and moisture.",
+      "Seaside condos, family garages and Marine Drive businesses.",
     neighbourhoods: ["East Beach", "West Beach", "Hillside", "Marine Drive", "Ocean Park", "Crescent Beach"],
   },
   {
@@ -197,7 +196,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "New Westminster",
     region: "New Westminster, BC",
     blurb:
-      "Older slabs are our specialty — crack repair, grinding, and coatings for heritage garages and Queensborough shops.",
+      "Heritage houses, Quayside condos and Queensborough business units.",
     neighbourhoods: ["Queensborough", "Sapperton", "Uptown", "Downtown", "West End", "Connaught Heights"],
   },
   {
@@ -205,7 +204,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Maple Ridge",
     region: "Maple Ridge, BC",
     blurb:
-      "Maple Ridge and Pitt Meadows garages, workshops, and equipment bays finished with heavy-duty coatings.",
+      "Acreage shops, hobby barns and newer family subdivisions.",
     neighbourhoods: ["Albion", "Silver Valley", "Hammond", "Websters Corners", "Pitt Meadows", "Whonnock"],
   },
   {
@@ -213,7 +212,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "Abbotsford",
     region: "Abbotsford, BC",
     blurb:
-      "Large shops, agricultural buildings, and family garages across Abbotsford, installed on schedule with clear pricing.",
+      "Valley farms, packing sheds, shops and town garages.",
     neighbourhoods: ["Clearbrook", "Sumas Prairie", "Matsqui", "West Abbotsford", "Auguston", "Sandy Hill"],
   },
 ];

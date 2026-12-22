@@ -20,15 +20,15 @@ const DESCRIPTION_TAILS = [
   " Contact our team to get started.",
   " Request an on-site estimate.",
   " Get a free on-site estimate.",
-  " Ask our Surrey team for help.",
-  " Talk with our Surrey team about a free estimate.",
+  " Ask our Langley team for help.",
+  " Talk with our Langley team about a free estimate.",
   " Talk with our team about your floor.",
   " Talk with us about sealing your concrete today.",
   " Learn more about us.",
-  " Request a free estimate in Surrey, BC.",
+  " Request a free estimate in Langley, BC.",
   " Contact us for a free flooring estimate.",
-  " Get a free estimate from our Surrey team.",
-  " Request a free on-site estimate from our Surrey team.",
+  " Get a free estimate from our Langley team.",
+  " Request a free on-site estimate from our Langley team.",
   " Contact Ironclad Epoxy for a free quote.",
 ];
 
@@ -66,7 +66,7 @@ export function metaDescription(base: string): string {
 }
 
 export const BUSINESS_NAME = "Ironclad Epoxy";
-const TITLE_BRANDS = [BUSINESS_NAME, "Ironclad", "Pacific"];
+const TITLE_BRANDS = [BUSINESS_NAME, "Ironclad"];
 
 /** "Keyword | Business name" with a call-to-action for short titles. */
 export function pageTitle(keyword: string): string {
@@ -89,8 +89,8 @@ export function pageTitle(keyword: string): string {
       }
     }
   }
-  if (!title) title = `${short} | Pacific`.slice(0, 60);
-  return title.length < 55 ? `${title.slice(0, title.lastIndexOf(" | "))} | Call Now` : title;
+  if (!title) title = `${short} | ${BUSINESS_NAME}`.slice(0, 60);
+  return title;
 }
 
 /** Keyword-rich description that ends with the business name, 159 characters or fewer. */

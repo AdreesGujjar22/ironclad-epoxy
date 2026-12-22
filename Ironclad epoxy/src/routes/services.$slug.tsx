@@ -26,10 +26,10 @@ export const Route = createFileRoute("/services/$slug")({
     }
     const { service } = loaderData;
     const seo = serviceSeo[service.slug];
-    const title = seo?.metaTitle ?? pageTitle(`${service.title} in Surrey, BC`);
-    const surrey = findServiceArea("surrey")!;
-    const copy = servicePageCopy(service.slug, surrey);
-    const description = seo?.metaDescription ?? brandDescription(copy ? copy.meta : `${service.title} in Surrey, BC: ${service.short}`);
+    const title = seo?.metaTitle ?? pageTitle(`${service.title} in Langley, BC`);
+    const langley = findServiceArea("langley")!;
+    const copy = servicePageCopy(service.slug, langley);
+    const description = seo?.metaDescription ?? brandDescription(copy ? copy.meta : `${service.title} in Langley, BC: ${service.short}`);
     const url = `${SITE_URL}/services/${params.slug}`;
 
     return {
@@ -57,7 +57,7 @@ export const Route = createFileRoute("/services/$slug")({
             description,
             url,
             areaServed: [
-              { "@type": "City", name: "Surrey, British Columbia" },
+              { "@type": "City", name: "Langley, British Columbia" },
               { "@type": "AdministrativeArea", name: "Metro Vancouver, British Columbia" },
             ],
             provider: {
@@ -69,7 +69,7 @@ export const Route = createFileRoute("/services/$slug")({
               address: {
                 "@type": "PostalAddress",
                 streetAddress: site.street,
-                addressLocality: "Surrey",
+                addressLocality: "Langley",
                 addressRegion: "BC",
                 postalCode: site.postalCode,
                 addressCountry: "CA",
@@ -95,7 +95,7 @@ export const Route = createFileRoute("/services/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: (servicePageCopy(service.slug, findServiceArea("surrey")!)?.faqs ?? service.faqs).map((f) => ({
+            mainEntity: (servicePageCopy(service.slug, findServiceArea("langley")!)?.faqs ?? service.faqs).map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -128,10 +128,10 @@ export const Route = createFileRoute("/services/$slug")({
 function ServiceDetail() {
   const { service } = Route.useLoaderData();
   const seo = serviceSeo[service.slug];
-  const surrey = findServiceArea("surrey")!;
-  const copy = servicePageCopy(service.slug, surrey);
+  const langley = findServiceArea("langley")!;
+  const copy = servicePageCopy(service.slug, langley);
   const faqs = copy?.faqs ?? service.faqs;
-  const nearby = serviceAreas.filter((area) => area.slug !== "surrey");
+  const nearby = serviceAreas.filter((area) => area.slug !== "langley");
 
   return (
     <>
@@ -144,9 +144,9 @@ function ServiceDetail() {
             { label: service.title, href: `/services/${service.slug}` },
           ]}
           image={serviceImage(service)}
-          eyebrow={`${service.title} · Surrey, BC`}
-          title={seo?.heading ?? `${service.title} in Surrey, BC`}
-          quoteHeading={`Get a ${service.title.toLowerCase()} quote in Surrey`}
+          eyebrow={`${service.title} · Langley, BC`}
+          title={seo?.heading ?? `${service.title} in Langley, BC`}
+          quoteHeading={`Get a ${service.title.toLowerCase()} quote in Langley`}
           actions={
             <>
               <Link to="/contact" className="chamfer bg-steel px-8 py-4 font-bold text-white transition-colors hover:bg-primary">
@@ -173,12 +173,12 @@ function ServiceDetail() {
           )}
         </DetailHero>
 
-        <FaqList heading={`${service.title} in Surrey, BC: FAQs`} faqs={faqs} />
+        <FaqList heading={`${service.title} in Langley, BC: FAQs`} faqs={faqs} />
 
         <section className="bg-surface py-16 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
-            <p className="eyebrow">Beyond Surrey</p>
-            <h2 className="mt-3 text-4xl sm:text-5xl">{service.title} near Surrey</h2>
+            <p className="eyebrow">Beyond Langley</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl">{service.title} near Langley</h2>
             <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {nearby.map((area) => (
                 <li key={area.slug} className="border-b border-border">

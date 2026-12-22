@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Music2, Phone, Youtube } from "lucide-react";
 import { Logo } from "./Logo";
 import { services, serviceAreas, site } from "@/lib/site";
+import { GbpMap } from "./GbpMap";
 
 const popular = services.slice(0, 6);
 
@@ -17,6 +18,8 @@ const linkClass = "text-white/75 transition-colors hover:text-amber";
 
 export function Footer() {
   return (
+    <>
+    <GbpMap />
     <footer className="relative isolate overflow-hidden bg-steel text-white">
       <div
         className="absolute inset-x-0 bottom-0 -z-10 h-72 bg-[radial-gradient(40rem_16rem_at_20%_100%,rgba(255,170,26,0.22),transparent_70%)]"
@@ -26,7 +29,7 @@ export function Footer() {
         <div>
           <Logo tone="light" />
           <p className="mt-6 max-w-xs leading-7 text-white/75">
-            Epoxy, polyaspartic and sealed concrete floors for garages, shops and commercial spaces. Ground, repaired and coated by our own crew.
+            Langley epoxy flooring contractor, reachable 24 hours a day for garage, home and commercial floors.
           </p>
           <address className="mt-5 not-italic leading-7 text-white/85">
             <a href={site.mapLink} target="_blank" rel="noreferrer" className={linkClass}>{site.address}</a>
@@ -55,8 +58,8 @@ export function Footer() {
         <nav aria-label="Quick links">
           <h2 className="text-2xl text-white">Quick links</h2>
           <ul className="mt-5 space-y-2.5">
-            <li><Link to="/contact" className={linkClass}>Contact us</Link></li>
-            <li><Link to="/about" className={linkClass}>About us</Link></li>
+            <li><Link to="/contact" className={linkClass}>Contact</Link></li>
+            <li><Link to="/about" className={linkClass}>Our story</Link></li>
             <li><Link to="/service-areas" className={linkClass}>Service areas</Link></li>
             <li><Link to="/reviews" className={linkClass}>Reviews</Link></li>
             <li><Link to="/blog" search={{ page: undefined }} className={linkClass}>Blog</Link></li>
@@ -106,7 +109,7 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto max-w-[1240px] px-5 py-6">
           <p className="text-sm text-white/60">
-            Floors installed in{" "}
+            We serve{" "}
             {serviceAreas.map((a, i) => (
               <span key={a.slug}>
                 <Link to="/epoxy-flooring-{$slug}" params={{ slug: a.slug }} className="text-white/80 hover:text-amber">
@@ -132,5 +135,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

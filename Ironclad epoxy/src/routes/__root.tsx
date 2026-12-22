@@ -80,7 +80,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 const ROOT_DESCRIPTION = brandDescription(
-  "Epoxy flooring in Surrey, BC for garages, basements and shops. Metallic, flake and solid epoxy floors with free on-site estimates.",
+  "Langley epoxy flooring contractor open 24 hours. Polyaspartic flake garage floors, metallic finishes and commercial coatings with fair pricing and free estimates.",
 );
 
 export const Route = createRootRouteWithContext<{}>()({
@@ -90,13 +90,13 @@ export const Route = createRootRouteWithContext<{}>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#131c25" },
-      { title: "Epoxy Flooring in Surrey, BC | Ironclad Epoxy" },
+      { title: "Epoxy Flooring Contractor Langley BC | Ironclad Epoxy" },
       { name: "description", content: ROOT_DESCRIPTION },
       { name: "author", content: "Ironclad Epoxy" },
       ...(site.googleSiteVerification
         ? [{ name: "google-site-verification", content: site.googleSiteVerification }]
         : []),
-      { property: "og:title", content: "Epoxy Flooring in Surrey, BC | Ironclad Epoxy" },
+      { property: "og:title", content: "Epoxy Flooring Contractor Langley BC | Ironclad Epoxy" },
       { property: "og:description", content: ROOT_DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Ironclad Epoxy" },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{}>()({
       { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { name: "geo.region", content: "CA-BC" },
-      { name: "geo.placename", content: "Surrey" },
+      { name: "geo.placename", content: "Langley" },
     ],
     links: [
       {

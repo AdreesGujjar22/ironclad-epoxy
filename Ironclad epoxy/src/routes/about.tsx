@@ -45,17 +45,17 @@ const principles = [
   {
     Icon: Layers,
     title: "Preparation first",
-    text: "A floor is only as strong as the surface it is bonded to. We grind, repair and clean the slab before a single coat goes on.",
+    text: "Lasting adhesion begins with sound, open and clean concrete.",
   },
   {
     Icon: Eye,
     title: "Attention to detail",
-    text: "Edges, joints, drains and door thresholds get the same care as the open floor, because that is where coatings fail first.",
+    text: "Corners and transitions receive patient hand work.",
   },
   {
     Icon: ShieldCheck,
     title: "No shortcuts",
-    text: "We do not rush or skip steps. Every floor we hand over is one we are happy to put our name on.",
+    text: "We explain choices plainly and stand in front of our workmanship.",
   },
 ];
 
@@ -70,7 +70,7 @@ function About() {
           imageHeight={1181}
           imageAlt="Epoxy-coated floor finished by the Ironclad Epoxy crew"
           eyebrow="About Ironclad Epoxy"
-          title="Epoxy Flooring Company in Surrey, BC"
+          title="Meet Your Langley Floor Crew"
           description={<>{mainSeo["about"].paras.map((para) => (<span key={para} className="block [&:not(:first-child)]:mt-4"><RichText text={para} /></span>))}</>}
         />
 
@@ -81,7 +81,7 @@ function About() {
               <div className="relative border-[10px] border-white shadow-[0_20px_50px_-15px_rgba(20,20,20,0.3)]">
                 <img
                   src={flake}
-                  alt="Finished flake epoxy floor in a Surrey basement"
+                  alt="Finished flake epoxy floor by Ironclad Epoxy in Langley"
                   loading="lazy"
                   width={1200}
                   height={800}
@@ -91,17 +91,15 @@ function About() {
             </div>
             <div className="text-pretty">
               <p className="eyebrow">Who we are</p>
-              <h2 className="mt-3 text-4xl sm:text-5xl">A crew that cares how the floor is prepared</h2>
+              <h2 className="mt-3 text-4xl sm:text-5xl">A Langley Crew That Listens First</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                We are a crew of floor installers who care about surface preparation, clean finishing and floors that
-                keep performing years after the job is done.
+                Good flooring starts with listening to what you park, spill, lift and clean.
               </p>
               <p className="mt-4 text-lg leading-8 text-muted-foreground">
-                We work on garages, basements, workshops, showrooms, and commercial and industrial spaces for clients who
-                want a higher standard of workmanship and a finish that is built to last.
+                Homeowners and businesses can ask us for colour samples, repair advice and a clear written plan.
               </p>
               <ul className="mt-7 space-y-3">
-                {["Free on-site estimates", "Written warranty on every job", "Diamond-ground prep on every slab"].map((t) => (
+                {["Free on-site estimates", "Written quote before work begins", "Diamond-ground preparation on every slab"].map((t) => (
                   <li key={t} className="flex items-center gap-3 bg-cream px-4 py-3 font-semibold text-steel">
                     <span className="icon-disc size-7 shrink-0"><Check className="size-4" aria-hidden="true" /></span>
                     {t}
@@ -116,8 +114,7 @@ function About() {
           <div className="mx-auto max-w-[1240px] rounded-[4px] bg-amber px-6 py-14 text-center text-steel sm:px-14 sm:py-20">
             <p className="font-semibold">Our mission</p>
             <p className="mx-auto mt-4 max-w-3xl font-display text-2xl font-bold leading-snug sm:text-4xl">
-              Premium flooring with quality materials, proper preparation and a result that looks polished and performs
-              reliably from the first day.
+              To leave each customer with a surface they enjoy using, at a price agreed in advance.
             </p>
           </div>
         </section>

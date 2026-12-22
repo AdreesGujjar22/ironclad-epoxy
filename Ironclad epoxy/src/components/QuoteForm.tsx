@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { services, site } from "@/lib/site";
 import { EmailNotConfiguredError, sendInquiry } from "@/lib/emailjs";
@@ -10,12 +10,15 @@ export function QuoteForm({
   formName = "Free Quote Form",
   intro,
   withMessage = false,
+  compact = false,
 }: {
   heading?: string;
   formName?: string;
   intro?: string;
   withMessage?: boolean;
+  compact?: boolean;
 }) {
+  const uid = useId();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -48,7 +51,7 @@ export function QuoteForm({
         get("email"),
       );
       toast.success("Thanks! Your request was sent.", {
-        description: "We usually reply within one business day.",
+        description: "We will be in touch about your project.",
       });
       form.reset();
       setSent(true);
@@ -70,36 +73,36 @@ export function QuoteForm({
   const label = "block text-sm font-bold text-steel";
 
   return (
-    <div className="plate p-6 text-steel sm:p-10">
-      <h2 className="text-3xl text-steel sm:text-4xl">{heading}</h2>
+    <div className={`plate text-steel ${compact ? "p-5 sm:p-6" : "p-6 sm:p-10"}`}>
+      <h2 className={`text-steel ${compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"}`}>{heading}</h2>
       {intro && <p className="mt-2 text-muted-foreground">{intro}</p>}
       {sent ? (
         <div role="status" className="mt-5 border-l-4 border-amber bg-surface p-4">
           <p className="font-bold text-steel">Thanks, your request was sent.</p>
-          <p className="mt-1 text-sm text-muted-foreground">We usually reply within one business day.</p>
+          <p className="mt-1 text-sm text-muted-foreground">We will be in touch about your project.</p>
         </div>
       ) : (
         <form className="relative mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-2" onSubmit={onSubmit}>
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-            <label htmlFor="qf-website">Leave this field empty</label>
-            <input id="qf-website" name="website" tabIndex={-1} autoComplete="off" />
+            <label htmlFor={`${uid}-website`}>Leave this field empty</label>
+            <input id={`${uid}-website`} name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <div>
-            <label className={label} htmlFor="qf-name">Name</label>
-            <input id="qf-name" name="name" required autoComplete="name" placeholder="Your name" className={`mt-1.5 ${field}`} />
+            <label className={label} htmlFor={`${uid}-name`}>Name</label>
+            <input id={`${uid}-name`} name="name" required autoComplete="name" placeholder="Your name" className={`mt-1.5 ${field}`} />
           </div>
           <div>
-            <label className={label} htmlFor="qf-phone">Phone</label>
-            <input id="qf-phone" name="phone" type="tel" required autoComplete="tel" placeholder="(604) 555-0123" className={`mt-1.5 ${field}`} />
+            <label className={label} htmlFor={`${uid}-phone`}>Phone</label>
+            <input id={`${uid}-phone`} name="phone" type="tel" required autoComplete="tel" placeholder="778-555-0123" className={`mt-1.5 ${field}`} />
           </div>
           <div>
-            <label className={label} htmlFor="qf-email">Email</label>
-            <input id="qf-email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" className={`mt-1.5 ${field}`} />
+            <label className={label} htmlFor={`${uid}-email`}>Email</label>
+            <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" placeholder="you@email.com" className={`mt-1.5 ${field}`} />
           </div>
           <div>
-            <label className={label} htmlFor="qf-service">What needs a new floor?</label>
+            <label className={label} htmlFor={`${uid}-service`}>Which floor coating do you need?</label>
             <div className="relative mt-1.5">
-              <select id="qf-service" name="service" className={`appearance-none pr-10 ${field}`} defaultValue="">
+              <select id={`${uid}-service`} name="service" className={`appearance-none pr-10 ${field}`} defaultValue="">
                 <option value="" disabled>Choose a service</option>
                 {services.map((s) => (
                   <option key={s.slug} value={s.slug}>{s.title}</option>
@@ -111,8 +114,8 @@ export function QuoteForm({
           </div>
           {withMessage && (
             <div className="sm:col-span-2">
-              <label className={label} htmlFor="qf-message">Project details</label>
-              <textarea id="qf-message" name="message" rows={4} placeholder="Size of the floor, what it is used for, any cracks or stains" className={`mt-1.5 ${field}`} />
+              <label className={label} htmlFor={`${uid}-message`}>Project details</label>
+              <textarea id={`${uid}-message`} name="message" rows={4} placeholder="Garage size, preferred flake or metallic colour, cracks or oil stains" className={`mt-1.5 ${field}`} />
             </div>
           )}
           <p className="text-xs leading-relaxed text-muted-foreground sm:col-span-2">

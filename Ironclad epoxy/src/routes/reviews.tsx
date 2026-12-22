@@ -58,7 +58,7 @@ function Reviews() {
           imageHeight={800}
           imageAlt="Blue metallic epoxy floor installed by Ironclad Epoxy"
           eyebrow="Customer reviews"
-          title="Epoxy Flooring Reviews in Surrey, BC"
+          title="What Our Google Customer Says"
           description={<>{mainSeo["reviews"].paras.map((para) => (<span key={para} className="block [&:not(:first-child)]:mt-4"><RichText text={para} /></span>))}</>}
         />
 
@@ -93,7 +93,7 @@ function Reviews() {
 
         <section className="bg-background py-20 sm:py-24">
           <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 lg:grid-cols-2">
-            <h2 className="text-4xl sm:text-6xl">Your floor could be next.</h2>
+            <h2 className="text-4xl sm:text-6xl">Ready for a floor like this?</h2>
             <QuoteForm heading="Get your free quote" />
           </div>
         </section>

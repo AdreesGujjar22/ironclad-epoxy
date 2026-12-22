@@ -26,10 +26,10 @@ const featuredServices = featuredSlugs
   .slice(0, 4);
 
 const serviceAlt: Record<string, string> = {
-  "metallic-epoxy-flooring": "Glossy black and silver metallic epoxy floor installed in a Surrey, BC home",
-  "garage-epoxy-flooring": "Grey flake epoxy garage floor coating in a two-car Surrey garage",
-  "commercial-epoxy-flooring": "Commercial epoxy floor coating in a Metro Vancouver warehouse with safety line markings",
-  "industrial-epoxy-flooring": "Industrial epoxy floor coating in a manufacturing space",
+  "metallic-epoxy-flooring": "Glossy black and silver metallic epoxy living space floor in a Langley residence",
+  "garage-epoxy-flooring": "Polyaspartic grey flake garage floor in a Langley two-car garage",
+  "commercial-epoxy-flooring": "Commercial epoxy flooring with safety line markings",
+  "industrial-epoxy-flooring": "Heavy-duty industrial epoxy floor in a work facility",
 };
 
 const faqs = homeSeo.faq;
@@ -78,27 +78,26 @@ export const Route = createFileRoute("/")({
           name: "Ironclad Epoxy",
           url: "https://www.ironcladepoxy.ca/",
           description:
-            "Epoxy flooring contractor serving Surrey, BC and Metro Vancouver. Metallic, flake, and solid epoxy floors for garages, commercial, and industrial spaces.",
+            "Langley, BC flooring contractor open 24 hours. Polyaspartic flake garages, metallic epoxy and commercial concrete coatings, rated 5.0 on Google.",
           telephone: site.phoneE164,
-          email: "hello@ironcladepoxy.ca",
+          email: site.email,
           priceRange: "$$",
           address: {
             "@type": "PostalAddress",
-            streetAddress: site.street,
-            addressLocality: "Surrey",
+            addressLocality: "Langley",
             addressRegion: "BC",
-            postalCode: site.postalCode,
             addressCountry: "CA",
           },
           geo: { "@type": "GeoCoordinates", latitude: site.latitude, longitude: site.longitude },
           hasMap: site.mapLink,
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "1", bestRating: "5" },
           openingHoursSpecification: [site.businessHours.schema],
           areaServed: [
+            "Langley",
             "Surrey",
             "Burnaby",
             "Richmond",
             "Coquitlam",
-            "Langley",
             "Delta",
             "White Rock",
             "Abbotsford",
@@ -107,7 +106,7 @@ export const Route = createFileRoute("/")({
           ].map((name) => ({ "@type": "City", name })),
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: "Epoxy flooring and concrete coating services",
+            name: "Langley epoxy flooring and concrete coating services",
             itemListElement: services.slice(0, 12).map((s) => ({
               "@type": "Offer",
               itemOffered: {
@@ -144,25 +143,18 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { title: "Check the slab", text: "We measure moisture, map cracks and agree the finish with you.", Icon: Ruler },
-  { title: "Grind", text: "Diamond grinders open the concrete. Dust is pulled through an extractor.", Icon: Cog },
-  { title: "Repair", text: "Cracks, joints and spalls are filled and levelled before any coating goes down.", Icon: Hammer },
-  { title: "Coat", text: "Primer, colour or flake, then a clear top coat chosen for how you use the space.", Icon: PaintRoller },
-  { title: "Cure and hand over", text: "Foot traffic the next day. Vehicles after about 72 hours.", Icon: Timer },
+  { title: "Slab inspection", text: "We test moisture, map cracks and agree your colour choice.", Icon: Ruler },
+  { title: "Diamond grinding", text: "Grinders open the concrete pores while an extractor captures the dust.", Icon: Cog },
+  { title: "Crack repair", text: "Cracks, joints and chipped areas are filled and levelled first.", Icon: Hammer },
+  { title: "Coating application", text: "Primer, then colour or flakes, sealed with a clear topcoat.", Icon: PaintRoller },
+  { title: "Cure and handover", text: "Light foot traffic the next day, vehicles after about 72 hours.", Icon: Timer },
 ];
 
 const facts = [
   "Free on-site estimates",
-  "Diamond-ground prep on every slab",
-  "Written warranty on every job",
-  "Homes, shops and industrial floors",
-];
-
-const specs = [
-  ["Prep", "Diamond ground, dust extracted"],
-  ["Systems", "Epoxy, flake, metallic, polyaspartic"],
-  ["Back in use", "Walk on it next day, park after 72 hours"],
-  ["Warranty", "Written, on every job"],
+  "Phone answered 24 hours a day",
+  "Flake and metallic colour choices",
+  "Garage, shop and industrial floors",
 ];
 
 function Home() {
@@ -173,14 +165,14 @@ function Home() {
         <section className="bg-background">
           <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-5 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_1fr]">
             <div className="text-pretty">
-              <p className="eyebrow">Epoxy flooring contractor in Surrey, BC</p>
+              <p className="eyebrow">Open 24 hours · Rated 5.0 on Google</p>
               <h1 className="mt-4 text-[2.5rem] sm:text-6xl lg:text-[4rem]">{homeSeo.sections[0]?.heading}</h1>
               <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
                 <RichText text={homeSeo.sections[0]?.paras[0] ?? ""} />
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link to="/contact" className="chamfer bg-steel px-9 py-4 text-base font-bold text-white transition-colors hover:bg-primary">
-                  Get a free quote
+                  Request a free quote
                 </Link>
                 <a href={site.phoneHref} className="font-display text-xl text-steel hover:text-primary">
                   Call {site.phone}
@@ -193,22 +185,14 @@ function Home() {
               <img
                 src={hero}
                 fetchPriority="high"
-                alt="Grey flake epoxy garage floor with a clear gloss finish in a Surrey, BC home"
+                alt="Grey polyaspartic flake garage floor with a clear gloss topcoat in Langley, BC"
                 decoding="async"
                 width={1200}
                 height={800}
                 className="relative aspect-[5/4] w-full rounded-[3px] object-cover"
               />
-              <div className="mt-5 border border-steel/15 bg-steel p-6 text-white sm:absolute sm:-bottom-8 sm:left-6 sm:mt-0 sm:w-[19rem] sm:border-white/60 sm:bg-steel/85 sm:backdrop-blur-sm">
-                <p className="font-display text-xl text-white">Standard on every floor</p>
-                <dl className="mt-3 space-y-2.5 text-sm">
-                  {specs.map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-white/20 pt-2.5">
-                      <dt className="font-bold text-amber">{k}</dt>
-                      <dd className="text-white">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
+              <div className="relative mt-6 sm:-mt-10 sm:px-6">
+                <QuoteForm heading="Get a free quote" formName="Home Hero Quote Form" compact />
               </div>
             </div>
           </div>
@@ -228,7 +212,7 @@ function Home() {
         <section className="bg-background py-20 sm:py-24">
           <div className="mx-auto max-w-[1240px] px-5">
             <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-4xl sm:text-5xl">Epoxy Flooring Services in Surrey, BC</h2>
+              <h2 className="text-4xl sm:text-5xl">Popular Flooring Services in Langley</h2>
               <Link to="/services" className="mt-5 inline-flex items-center gap-2 font-bold text-primary hover:text-steel">
                 See all services <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -239,7 +223,7 @@ function Home() {
                   <Link to="/services/$slug" params={{ slug: s.slug }} className="group plate flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[0_18px_50px_-12px_rgba(20,20,20,0.25)]">
                     <img
                       src={serviceImage(s)}
-                      alt={serviceAlt[s.slug] ?? `${s.title} in Surrey, BC`}
+                      alt={serviceAlt[s.slug] ?? `${s.title} by Ironclad Epoxy in Langley`}
                       loading="lazy"
                       width={1200}
                       height={800}
@@ -259,7 +243,7 @@ function Home() {
 
         <section className="band-cream py-20 sm:py-24">
           <div className="mx-auto max-w-[1240px] px-5">
-            <h2 className="mx-auto max-w-2xl text-center text-4xl sm:text-5xl">How a floor goes in</h2>
+            <h2 className="mx-auto max-w-2xl text-center text-4xl sm:text-5xl">Our Five-Step Floor Coating Process</h2>
             <ol className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
               {steps.map((st, i) => (
                 <li key={st.title} className="text-center">
@@ -298,12 +282,12 @@ function Home() {
           <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 lg:grid-cols-[1fr_1fr]">
             <div className="text-pretty">
               <p className="eyebrow">Free estimate</p>
-              <h2 className="mt-3 text-4xl sm:text-5xl">Tell us about your floor</h2>
+              <h2 className="mt-3 text-4xl sm:text-5xl">Describe Your Concrete Floor Project</h2>
               <p className="mt-5 max-w-md text-lg leading-8 text-muted-foreground">
-                Send the form or call. Here is what happens next.
+                Send the form or phone any time, because our line is open 24 hours. Here is what happens next.
               </p>
               <ul className="mt-8 space-y-4 text-lg">
-                {["We reply within one business day.", "We visit, measure and test the slab.", "You get a written quote with the system we recommend."].map((t) => (
+                {["We answer fast, day or night.", "We visit, measure and test your slab.", "You receive a written quote and a recommended system."].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <span className="icon-disc mt-0.5 size-7 shrink-0"><Check className="size-4" aria-hidden="true" /></span>
                     {t}
@@ -313,7 +297,7 @@ function Home() {
               <div className="relative mt-10 hidden max-w-md lg:block">
                 <img
                   src={metallicImg}
-                  alt="Blue metallic epoxy floor with swirling pigment"
+                  alt="Blue metallic epoxy floor showing swirling pigment depth"
                   loading="lazy"
                   width={1200}
                   height={800}
@@ -348,9 +332,9 @@ function Home() {
 
         <section className="bg-surface py-20 sm:py-24">
           <div className="mx-auto max-w-[1240px] px-5 text-pretty">
-            <h2 className="max-w-3xl text-4xl sm:text-5xl">Epoxy Flooring in Surrey and Across Metro Vancouver, BC</h2>
+            <h2 className="max-w-3xl text-4xl sm:text-5xl">Areas We Serve From Langley</h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Our crew installs epoxy floors throughout Surrey and the surrounding cities. Pick your city to see local details.
+              Our crew travels from Langley to nearby Fraser Valley and Metro Vancouver cities. Pick your city to see local details.
             </p>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {serviceAreas.map((area) => (
@@ -360,7 +344,7 @@ function Home() {
                     params={{ slug: area.slug }}
                     className="panel flex items-center justify-between px-5 py-4 font-bold text-steel transition-shadow hover:text-primary hover:shadow-[0_14px_40px_-10px_rgba(20,20,20,0.22)]"
                   >
-                    Epoxy flooring in {area.name}, BC
+                    Epoxy flooring in {area.name}
                     <span className="icon-disc size-8 shrink-0" aria-hidden="true"><ArrowRight className="size-4" /></span>
                   </Link>
                 </li>

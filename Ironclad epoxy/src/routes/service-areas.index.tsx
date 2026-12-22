@@ -49,20 +49,20 @@ function ServiceAreasPage() {
           image={hero}
           imageWidth={1280}
           imageHeight={838}
-          imageAlt="Epoxy garage flooring in Surrey, BC"
+          imageAlt="Epoxy garage flooring in Langley, BC"
           eyebrow="Local service areas"
           title={mainSeo["service-areas"].heading}
           description={<>{mainSeo["service-areas"].paras.map((para) => (<span key={para} className="block"><RichText text={para} /></span>))}</>}
         >
           <ul className="mt-8 space-y-4 border-l-4 border-primary pl-5 text-base text-muted-foreground">
             <li>
-              <strong className="text-foreground">On-site consultations:</strong> we visit commercial, industrial, and residential floor preparation questions directly at your property.
+              <strong className="text-foreground">On-site estimates:</strong> we visit your home, shop or business, inspect the slab and quote in writing.
             </li>
             <li>
-              <strong className="text-foreground">Fully equipped crews:</strong> our team arrives with professional diamond grinders and dust-free vacuums.
+              <strong className="text-foreground">Fully equipped crews:</strong> we bring diamond grinders and dust extraction to every job.
             </li>
             <li>
-              <strong className="text-foreground">Regional coverage:</strong> we install across Surrey, BC and throughout Metro Vancouver.
+              <strong className="text-foreground">Regional coverage:</strong> we install from Langley into the Fraser Valley and Metro Vancouver.
             </li>
           </ul>
         </PageHero>
@@ -70,7 +70,7 @@ function ServiceAreasPage() {
         <section className="bg-steel py-16 text-white sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
             <p className="eyebrow eyebrow-light">Where we work</p>
-            <h2 className="mt-3 text-4xl text-white sm:text-5xl">Choose your city</h2>
+            <h2 className="mt-3 text-4xl text-white sm:text-5xl">Find your city</h2>
             <ul className="mt-12 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-3">
               {serviceAreas.map((a) => (
                 <li key={a.slug} className="bg-steel">
@@ -79,9 +79,9 @@ function ServiceAreasPage() {
                     params={{ slug: a.slug }}
                     className="group flex h-full flex-col p-7 transition-colors hover:bg-steel-2"
                   >
-                    <h3 className="text-3xl text-white group-hover:text-forge">Flooring services in {a.name}</h3>
+                    <h3 className="text-3xl text-white group-hover:text-forge">Epoxy flooring in {a.name}</h3>
                     <p className="mt-3 flex-1 text-base leading-7 text-white/70">{a.blurb}</p>
-                    <span className="mt-6 font-bold text-forge">View both service categories in {a.name} →</span>
+                    <span className="mt-6 font-bold text-forge">See {a.name} services and neighbourhoods →</span>
                   </Link>
                 </li>
               ))}

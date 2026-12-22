@@ -17,14 +17,14 @@ export function CtaBand() {
       />
       <div className="absolute inset-0 -z-10 bg-steel/75" aria-hidden="true" />
       <div className="mx-auto max-w-3xl px-5 py-20 sm:py-24">
-        <h2 className="text-3xl text-white sm:text-5xl">Book a free estimate, or call us at{" "}
+        <h2 className="text-3xl text-white sm:text-5xl">Book your free visit, or phone us any hour on{" "}
           <a href={site.phoneHref} className="whitespace-nowrap text-amber hover:text-white">{site.phone}</a>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-white/80">
-          We bring the moisture meter. After the visit you get the slab readings, the system we recommend and a written price.
+          Our crew brings the moisture meter. After the visit you receive your slab readings, a recommended coating system and a written price.
         </p>
         <Link to="/contact" className="chamfer mt-9 inline-block bg-white px-9 py-3.5 font-bold text-steel transition-colors hover:bg-amber">
-          Contact us
+          Reach our crew
         </Link>
       </div>
     </section>

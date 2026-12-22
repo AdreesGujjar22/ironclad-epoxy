@@ -72,7 +72,7 @@ function ServicesPage() {
           imageHeight={1200}
           imageAlt="Metallic epoxy flooring finish"
           eyebrow="Our services"
-          title="Epoxy Flooring Services in Surrey, BC"
+          title="Explore Our Resin and Flooring Options"
           description={<>{mainSeo["services"].paras.map((para) => (<span key={para} className="mt-4 block first:mt-0"><RichText text={para} /></span>))}</>}
         >
           <div className="mt-8">
@@ -88,8 +88,8 @@ function ServicesPage() {
         <section className="bg-background py-16 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">Most requested</p>
-              <h2 className="mt-3 text-4xl sm:text-5xl">Six floors we install every week</h2>
+              <p className="eyebrow">Popular services</p>
+              <h2 className="mt-3 text-4xl sm:text-5xl">Popular Epoxy and Flooring Services</h2>
             </div>
             <ul className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((s) => (
@@ -97,7 +97,7 @@ function ServicesPage() {
                   <Link to="/services/$slug" params={{ slug: s.slug }} className="group plate flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[0_18px_50px_-12px_rgba(20,20,20,0.25)]">
                     <img
                       src={serviceImage(s)}
-                      alt={`${s.title} in Surrey, BC`}
+                      alt={`${s.title} in Langley, BC`}
                       loading="lazy"
                       decoding="async"
                       width={1200}
@@ -119,7 +119,7 @@ function ServicesPage() {
         <section className="band-cream py-16 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5">
             <p className="eyebrow">Full list</p>
-            <h2 className="mt-3 text-4xl sm:text-5xl">Flooring services and epoxy flooring services</h2>
+            <h2 className="mt-3 text-4xl sm:text-5xl">All Flooring and Epoxy Services in Langley</h2>
             <div className="mt-12 grid gap-12 md:grid-cols-2">
               {serviceGroups.map((group) => (
                 <div key={group}>
@@ -151,7 +151,7 @@ function ServicesPage() {
               <p className="eyebrow">Free estimate</p>
               <h2 className="mt-3 text-4xl sm:text-5xl">Not sure which system your floor needs? We will tell you straight.</h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">
-                Tell us what the floor is used for and we will match it to a coating that holds up, with a written price.
+                Describe your daily routine and receive a tailored suggestion in writing.
               </p>
             </div>
             <QuoteForm heading="Get your free quote" />

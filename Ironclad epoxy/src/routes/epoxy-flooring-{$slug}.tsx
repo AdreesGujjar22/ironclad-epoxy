@@ -13,7 +13,7 @@ import {
   site,
 } from "@/lib/site";
 import { brandDescription, pageTitle } from "@/lib/seo";
-import { areaCopy, areaSecondarySentence, neighbourhoodCopy } from "@/lib/content";
+import { areaCopy, areaSecondarySentence, neighbourhoodCopy, nbHead } from "@/lib/content";
 import hero from "@/assets/hero-garage.jpg";
 import { areaSeo, neighbourhoodSeo } from "@/lib/seo-pages";
 import { RichText } from "@/components/RichText";
@@ -36,11 +36,11 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
     const { area, neighbourhood } = loaderData;
     const locationName = neighbourhood ? `${neighbourhood.name}, ${area.name}` : area.name;
     const seo = neighbourhood ? neighbourhoodSeo[neighbourhood.slug] : areaSeo[area.slug];
-    const title = seo?.metaTitle ?? pageTitle(`Epoxy Flooring in ${locationName}, BC`);
+    const title = seo?.metaTitle ?? pageTitle(neighbourhood ? nbHead(neighbourhood.name, area.name) : `${area.name} Floor Coatings, BC`);
     const description = seo?.metaDescription ?? brandDescription(
       neighbourhood
-        ? `Epoxy flooring in ${neighbourhood.name}, ${area.name}, BC for garages, basements and shops. Metallic, flake and solid floors.`
-        : `Epoxy flooring in ${area.name}, BC for garages, basements, shops and warehouses. Metallic, flake and solid epoxy floor coatings.`,
+        ? `${nbHead(neighbourhood.name, area.name)}. Send photos to Ironclad Epoxy for a free estimate.`
+        : areaCopy[area.slug]?.intro ?? area.blurb,
     );
     const url = `${BASE}/epoxy-flooring-${neighbourhood?.slug ?? area.slug}`;
     return {
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
             address: {
               "@type": "PostalAddress",
               streetAddress: site.street,
-              addressLocality: "Surrey",
+              addressLocality: "Langley",
               addressRegion: "BC",
               postalCode: site.postalCode,
               addressCountry: "CA",
@@ -89,14 +89,14 @@ export const Route = createFileRoute("/epoxy-flooring-{$slug}")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: (neighbourhood
+            mainEntity: (seo?.faqs ?? (neighbourhood
               ? neighbourhoodCopy(
                   neighbourhood.name,
                   area.name,
                   serviceNeighbourhoods.filter((n) => n.area.slug === area.slug).findIndex((n) => n.slug === neighbourhood.slug),
                   area.neighbourhoods,
                 ).faqs
-              : (areaCopy[area.slug]?.faqs ?? [])
+              : (areaCopy[area.slug]?.faqs ?? []))
             ).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           }),
         },
@@ -133,7 +133,7 @@ function AreaPage() {
   const nbCopy = neighbourhood
     ? neighbourhoodCopy(neighbourhood.name, area.name, nbIndex, area.neighbourhoods)
     : null;
-  const faqs = nbCopy ? nbCopy.faqs : (ac?.faqs ?? []);
+  const faqs = seo?.faqs ?? (nbCopy ? nbCopy.faqs : (ac?.faqs ?? []));
   const featured = services.filter((s) =>
     ["garage-epoxy-flooring", "metallic-epoxy-flooring", "flake-epoxy-flooring", "commercial-epoxy-flooring", "industrial-epoxy-flooring", "epoxy-floor-coatings"].includes(s.slug),
   );
@@ -160,7 +160,7 @@ function AreaPage() {
           image={hero}
           imageAlt={`Epoxy flooring in ${locationName}, BC`}
           eyebrow={`Epoxy flooring contractor · ${locationName}, BC`}
-          title={seo?.heading ?? `Epoxy Flooring in ${locationName}, BC`}
+          title={seo?.heading ?? (neighbourhood ? nbHead(neighbourhood.name, area.name) : `${area.name} Floor Coatings, BC`)}
           quoteHeading={`Free epoxy flooring quote in ${neighbourhood ? neighbourhood.name : area.name}`}
           actions={
             <>
@@ -199,13 +199,13 @@ function AreaPage() {
               <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
                 {featured.map((service) => (
                   <li key={service.slug} className="border-b border-border">
-                    {area.slug === "surrey" ? (
+                    {area.slug === "langley" ? (
                       <Link
                         to="/services/$slug"
                         params={{ slug: service.slug }}
                         className="group flex items-center justify-between gap-4 py-4 font-semibold text-steel transition-colors hover:text-primary"
                       >
-                        <span>{service.title} in Surrey, BC</span>
+                        <span>{service.title} in Langley, BC</span>
                         <span aria-hidden="true" className="text-primary transition-transform group-hover:translate-x-1">→</span>
                       </Link>
                     ) : (

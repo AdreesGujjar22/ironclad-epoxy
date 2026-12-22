@@ -6,6 +6,7 @@ export type SeoPage = {
   metaDescription: string;
   paras: string[];
   bullets?: string[];
+  faqs?: { q: string; a: string }[];
 };
 
 export type HomeSeo = {
